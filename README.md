@@ -1,4 +1,4 @@
-# Vodoo v0.4.3
+# Vodoo v0.4.4
 
 Vodoo is a Windows desktop application for organizing Odoo projects,
 confirmed employee and team timesheets, working-time attendance analysis,
@@ -7,9 +7,9 @@ account's own permissions.
 
 ## Installation and status
 
-Vodoo v0.4.3 is a Public-channel Windows 10/11 x64 application. The
-self-contained Full installer is named `Vodoo_Setup_v0.4.3.exe` and
-the app-files-only incremental ZIP is `Vodoo_Update_v0.4.3.zip`.
+Vodoo v0.4.4 is a Public-channel Windows 10/11 x64 application. The
+self-contained Full installer is named `Vodoo_Setup_v0.4.4.exe` and
+the app-files-only incremental ZIP is `Vodoo_Update_v0.4.4.zip`.
 These filenames identify required qualified release artifacts,
 not files already built by this source commit. Actual published
 downloads are available at the
@@ -43,7 +43,18 @@ Vodoo does not create project tasks or bypass your Odoo account's access rights.
 tasks, navigate subtasks and maintain favorites.
 
 **Timesheet** supports By Day, By Week and By Month. The selected display
-mode is remembered. Draft new time, edit existing entries, or remove entries,
+mode is remembered. In **Options > Month End**, **End of Calendar Month**
+(default) uses the normal calendar month. **Manual** lets you select an
+inclusive closing day from 1 to 30. A reporting month starts the day
+following the preceding month's closing date and ends on the selected
+closing day (or the last available day in short months). It is named by
+its closing month, so dates after the cutoff belong to the next reporting
+month. For example, a June cutoff of 27 covers May 28 through June 27.
+The setting is saved locally and applies to Employee and Manager monthly
+timesheets, analysis, attendance and Excel exports. Day/Week modes and
+Odoo entry dates are unchanged.
+
+Draft new time, edit existing entries, or remove entries,
 then explicitly **Confirm To Odoo**. Review an uncertain write in Odoo before
 resubmitting, to avoid duplicates. Week/Month date headers support copying
 recorded time between dates and marking an account-local Day Off or Official
@@ -253,7 +264,7 @@ disable recording when the application is open or in the tray.
 
 ## Window controls and official updates
 
-Options include theme, hours format, Windows startup, close-to-tray,
+Options include theme, hours format, month end, Windows startup, close-to-tray,
 recording and optional automatic-update preferences. The system
 tray menu restores or explicitly exits the application.
 
@@ -277,7 +288,7 @@ PowerShell and Inno Setup 6. From the repository root:
 dotnet build Vodoo.sln -c Debug
 dotnet run --project tests/Vodoo.Core.SmokeTests -c Debug
 dotnet run --project tests/Vodoo.App.UISmokeTests -c Debug
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-ReleasePackaging.ps1 -ExpectedVersion 0.4.3 -PreflightOnly
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-ReleasePackaging.ps1 -ExpectedVersion 0.4.4 -PreflightOnly
 dotnet build Vodoo.sln -c Release
 dotnet run --project tests/Vodoo.Core.SmokeTests -c Release
 dotnet run --project tests/Vodoo.App.UISmokeTests -c Release
@@ -286,12 +297,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Test-UpdateHelper.ps
 
 A qualified Public Release solution build uses the existing
 Full-only pipeline to produce expected files under `Releases/`:
-`Vodoo_Setup_v0.4.3.exe`, `Vodoo_Update_v0.4.3.zip`,
+`Vodoo_Setup_v0.4.4.exe`, `Vodoo_Update_v0.4.4.zip`,
 `SHA256SUMS.txt` and `BUILD_INFO.txt`.
 
 Those are local build outputs, not included source files.
 Before publication, validate setup fresh/upgrade from published
-v0.4.2, local data preservation, Odoo manager permissions,
+v0.4.3, local data preservation, Odoo manager permissions,
+Month End calendar/manual setting, cutoff validation, February/leap-year
+and year-end rollover, monthly navigation, analysis/Excel date agreement,
+saved preference and existing pending draft preservation,
 By Day/Week/Month invalid Project/Task editing and subsequent
 valid selection, Recording calendar right-click target, typed
 CLEAR/restore, pending Odoo safeguards, themes/DPI, hashes,
