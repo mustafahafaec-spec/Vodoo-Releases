@@ -1,4 +1,4 @@
-# Vodoo v0.4.4
+# Vodoo v0.4.5
 
 Vodoo is a Windows desktop application for organizing Odoo projects,
 confirmed employee and team timesheets, working-time attendance analysis,
@@ -7,9 +7,9 @@ account's own permissions.
 
 ## Installation and status
 
-Vodoo v0.4.4 is a Public-channel Windows 10/11 x64 application. The
-self-contained Full installer is named `Vodoo_Setup_v0.4.4.exe` and
-the app-files-only incremental ZIP is `Vodoo_Update_v0.4.4.zip`.
+Vodoo v0.4.5 is a Public-channel Windows 10/11 x64 application. The
+self-contained Full installer is named `Vodoo_Setup_v0.4.5.exe` and
+the app-files-only incremental ZIP is `Vodoo_Update_v0.4.5.zip`.
 These filenames identify required qualified release artifacts,
 not files already built by this source commit. Actual published
 downloads are available at the
@@ -59,6 +59,16 @@ then explicitly **Confirm To Odoo**. Review an uncertain write in Odoo before
 resubmitting, to avoid duplicates. Week/Month date headers support copying
 recorded time between dates and marking an account-local Day Off or Official
 Holiday.
+
+Project and Task dropdowns show only matching names as you type, with
+case-insensitive substring search. Select by clicking a choice or using
+Up/Down and Enter; F4 or Alt+Down browses the complete available list.
+Click outside or press Escape to cancel an unselected search, leaving a
+new entry unassigned or preserving an existing choice. Task search is
+limited to the chosen project. Description predictions use your own
+previous confirmed descriptions for the selected task, in Day and
+Week/Month entry editors. Select a suggestion with the mouse or Ctrl+1–5;
+manual text remains available. No selection is sent until Confirm To Odoo.
 
 **Analysis** reads confirmed Odoo hours by project and date. It displays
 working hours, 8-hour daily targets, day-offs measured in **days**, leave
@@ -288,7 +298,7 @@ PowerShell and Inno Setup 6. From the repository root:
 dotnet build Vodoo.sln -c Debug
 dotnet run --project tests/Vodoo.Core.SmokeTests -c Debug
 dotnet run --project tests/Vodoo.App.UISmokeTests -c Debug
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-ReleasePackaging.ps1 -ExpectedVersion 0.4.4 -PreflightOnly
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-ReleasePackaging.ps1 -ExpectedVersion 0.4.5 -PreflightOnly
 dotnet build Vodoo.sln -c Release
 dotnet run --project tests/Vodoo.Core.SmokeTests -c Release
 dotnet run --project tests/Vodoo.App.UISmokeTests -c Release
@@ -297,17 +307,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Test-UpdateHelper.ps
 
 A qualified Public Release solution build uses the existing
 Full-only pipeline to produce expected files under `Releases/`:
-`Vodoo_Setup_v0.4.4.exe`, `Vodoo_Update_v0.4.4.zip`,
+`Vodoo_Setup_v0.4.5.exe`, `Vodoo_Update_v0.4.5.zip`,
 `SHA256SUMS.txt` and `BUILD_INFO.txt`.
 
 Those are local build outputs, not included source files.
 Before publication, validate setup fresh/upgrade from published
-v0.4.3, local data preservation, Odoo manager permissions,
+v0.4.4, local data preservation, Odoo manager permissions,
 Month End calendar/manual setting, cutoff validation, February/leap-year
 and year-end rollover, monthly navigation, analysis/Excel date agreement,
 saved preference and existing pending draft preservation,
-By Day/Week/Month invalid Project/Task editing and subsequent
-valid selection, Recording calendar right-click target, typed
+By Day/Week/Month Project/Task substring filtering, no-match input,
+caret and focus, click outside/Escape cancellation, subsequent re-opening,
+mouse/keyboard selection, account/task-scoped description prediction,
+late Odoo history, manual description and local drafts, Recording calendar right-click target, typed
 CLEAR/restore, pending Odoo safeguards, themes/DPI, hashes,
 staged updater restart and rollback. No runtime build or UI
 success is claimed merely from source synchronization.
