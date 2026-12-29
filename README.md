@@ -1,9 +1,26 @@
-# Vodoo v0.5.0
+# Vodoo v0.5.1
+
+Manager Projects: account-scoped register of Odoo contract projects, inline editing and editable project cards, shared common-name suggestions, native option tabs with color previews/randomization, persistent filters/sort, task detail and aggregate hours. New projects default to Ongoing and Medium. Progress is intentionally uncalculated pending the developer's formula.
 
 Vodoo is a Windows desktop application for organizing Odoo projects,
 confirmed employee and team timesheets, working-time attendance analysis,
 and locally recorded computer activity. It uses the authenticated Odoo
 account's own permissions.
+
+## Manager Projects
+
+Manager → Projects → Excel exports the current visible rows and columns in display order.
+Detailed Export adds linked project-code cards with Odoo-visible tasks, stages,
+employee hours, entry counts and first/last dates. Tasks are listed by total hours
+across employees, highest first. Time without a task appears separately at the end. Excel lists use the current
+project options. Pick one software value or type several separated by semicolons.
+Specific sorting applies levels from top to bottom. Clear Use specific sorting
+and click Apply to restore the single-column controls. Edit unlocked cells on Projects, using
+existing option names and semicolon-separated software names. Use Import Excel changes
+on the original Windows profile and account to review and apply local metadata edits.
+Keep the original headers and rows intact. A hidden row key and local snapshot under
+ProjectRegister/Excel match edits to the exported project. Deleting that snapshot
+prevents further imports of that workbook. Odoo project data stays read-only.
 
 **Runtime support:** Vodoo still targets .NET 8, whose Microsoft
 support ended November 10, 2026. A separately qualified supported-LTS
