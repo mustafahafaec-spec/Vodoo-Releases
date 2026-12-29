@@ -1,31 +1,13 @@
-# Vodoo v0.4.5
+# Vodoo v0.5.0
 
 Vodoo is a Windows desktop application for organizing Odoo projects,
 confirmed employee and team timesheets, working-time attendance analysis,
 and locally recorded computer activity. It uses the authenticated Odoo
 account's own permissions.
 
-## Installation and status
-
-Vodoo v0.4.5 is a Public-channel Windows 10/11 x64 application. The
-self-contained Full installer is named `Vodoo_Setup_v0.4.5.exe` and
-the app-files-only incremental ZIP is `Vodoo_Update_v0.4.5.zip`.
-These filenames identify required qualified release artifacts,
-not files already built by this source commit. Actual published
-downloads are available at the
-[Vodoo Releases repository](https://github.com/mustafahafaec-spec/Vodoo-Releases)
-only after distribution.
-
-The Lite installer remains retired for new releases. Historical
-Lite installers already published are not deleted. The Full edition
-retains the established per-user AppId/install path. Complete or
-cancel pending Odoo changes before upgrading; local recordings,
-session identity, archived days, preferences and user settings
-must survive ordinary upgrades.
-
-**Runtime support:** Vodoo still targets .NET 8. Microsoft support
-ended November 10, 2026; Full installers bundle the runtime, but a
-supported-LTS migration requires separately verified compatibility.
+**Runtime support:** Vodoo still targets .NET 8, whose Microsoft
+support ended November 10, 2026. A separately qualified supported-LTS
+migration is required.
 
 ## Connect to Odoo
 
@@ -42,33 +24,34 @@ Vodoo does not create project tasks or bypass your Odoo account's access rights.
 **Project View** lets you browse accessible Odoo projects, filter and search
 tasks, navigate subtasks and maintain favorites.
 
-**Timesheet** supports By Day, By Week and By Month. The selected display
-mode is remembered. In **Options > Month End**, **End of Calendar Month**
-(default) uses the normal calendar month. **Manual** lets you select an
-inclusive closing day from 1 to 30. A reporting month starts the day
-following the preceding month's closing date and ends on the selected
-closing day (or the last available day in short months). It is named by
-its closing month, so dates after the cutoff belong to the next reporting
-month. For example, a June cutoff of 27 covers May 28 through June 27.
-The setting is saved locally and applies to Employee and Manager monthly
-timesheets, analysis, attendance and Excel exports. Day/Week modes and
-Odoo entry dates are unchanged.
+Excel exports open the destination folder after saving.
 
+**Timesheet** supports By Day, By Week and By Month.
+In By Week or By Month, use **Copy last week tasks** or **Copy last month tasks**
+to add missing eligible project/task pairs from the preceding reporting period.
+Copied rows are empty and specific to the selected period. Undo removes the batch.
+No hours or descriptions are copied. Enter time and confirm it separately.
+ The selected display
+mode is remembered. Options > Month End defaults to End of Calendar Month.
+Manual accepts a closing day from 1 to 30; the reporting month runs from
+the day after the previous closing date through the current closing date,
+clamped to the last available day in short months. The month is named
+by its closing date. Employee/Manager timesheet, attendance, analysis and
+analysis Excel exports use the same period; Day and Week are unchanged.
 Draft new time, edit existing entries, or remove entries,
-then explicitly **Confirm To Odoo**. Review an uncertain write in Odoo before
+then explicitly **Confirm To Odoo**. In the Day description cell and the
+Week/Month entry editor, type any part of an activity description to see
+historical predictions for the selected task. Click a prediction or press
+Ctrl+1–5 to insert it; ordinary free-text entry remains available.
+Project and Task selectors filter their visible results by any part of the name.
+Use click or Up/Down + Enter to select, Page Up/Down to browse results,
+and F4 or Alt+Down to show all available names. Tasks remain scoped to the chosen project.
+Click outside or press Escape to cancel an unselected Project/Task search;
+new cells stay blank/unassigned and an existing selection is preserved.
+Only matching choices appear in the dropdown, without an instruction row. Review an uncertain write in Odoo before
 resubmitting, to avoid duplicates. Week/Month date headers support copying
 recorded time between dates and marking an account-local Day Off or Official
 Holiday.
-
-Project and Task dropdowns show only matching names as you type, with
-case-insensitive substring search. Select by clicking a choice or using
-Up/Down and Enter; F4 or Alt+Down browses the complete available list.
-Click outside or press Escape to cancel an unselected search, leaving a
-new entry unassigned or preserving an existing choice. Task search is
-limited to the chosen project. Description predictions use your own
-previous confirmed descriptions for the selected task, in Day and
-Week/Month entry editors. Select a suggestion with the mouse or Ctrl+1–5;
-manual text remains available. No selection is sent until Confirm To Odoo.
 
 **Analysis** reads confirmed Odoo hours by project and date. It displays
 working hours, 8-hour daily targets, day-offs measured in **days**, leave
@@ -272,55 +255,6 @@ project/document names. Local account-scoped session metadata and
 recordings remain on the Windows user's computer. Preferences can
 disable recording when the application is open or in the tray.
 
-## Window controls and official updates
+## Window controls and updates
 
-Options include theme, hours format, month end, Windows startup, close-to-tray,
-recording and optional automatic-update preferences. The system
-tray menu restores or explicitly exits the application.
-
-Public **Check Updates** searches the official Public feed and
-accepts only newer verified releases. A valid update can show
-Update Now/Later, progress and digest/manifest validation before
-staged post-exit replacement with recovery/rollback. Automatic
-updates are opt-in and off by default. Pending Odoo writes and
-active Odoo operations must not force an unsafe restart. Alpha/Beta
-tags are excluded from normal Public update discovery.
-
-The update ZIP contains application files only; it does not
-download or rerun the Full installer.
-
-## Windows build and Public release qualification
-
-Use Windows 10/11 x64, .NET 8 SDK, Visual Studio 2022, Windows
-PowerShell and Inno Setup 6. From the repository root:
-
-```powershell
-dotnet build Vodoo.sln -c Debug
-dotnet run --project tests/Vodoo.Core.SmokeTests -c Debug
-dotnet run --project tests/Vodoo.App.UISmokeTests -c Debug
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-ReleasePackaging.ps1 -ExpectedVersion 0.4.5 -PreflightOnly
-dotnet build Vodoo.sln -c Release
-dotnet run --project tests/Vodoo.Core.SmokeTests -c Release
-dotnet run --project tests/Vodoo.App.UISmokeTests -c Release
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Test-UpdateHelper.ps1
-```
-
-A qualified Public Release solution build uses the existing
-Full-only pipeline to produce expected files under `Releases/`:
-`Vodoo_Setup_v0.4.5.exe`, `Vodoo_Update_v0.4.5.zip`,
-`SHA256SUMS.txt` and `BUILD_INFO.txt`.
-
-Those are local build outputs, not included source files.
-Before publication, validate setup fresh/upgrade from published
-v0.4.4, local data preservation, Odoo manager permissions,
-Month End calendar/manual setting, cutoff validation, February/leap-year
-and year-end rollover, monthly navigation, analysis/Excel date agreement,
-saved preference and existing pending draft preservation,
-By Day/Week/Month Project/Task substring filtering, no-match input,
-caret and focus, click outside/Escape cancellation, subsequent re-opening,
-mouse/keyboard selection, account/task-scoped description prediction,
-late Odoo history, manual description and local drafts, Recording calendar right-click target, typed
-CLEAR/restore, pending Odoo safeguards, themes/DPI, hashes,
-staged updater restart and rollback. No runtime build or UI
-success is claimed merely from source synchronization.
-
+Options include theme, hours format, Windows startup, close-to-tray, recording and automatic-update preferences. The tray menu restores or explicitly exits the application.
