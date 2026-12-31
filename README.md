@@ -1,4 +1,4 @@
-# Vodoo v0.5.1
+# Vodoo v0.5.2
 
 Manager Projects: account-scoped register of Odoo contract projects, inline editing and editable project cards, shared common-name suggestions, native option tabs with color previews/randomization, persistent filters/sort, task detail and aggregate hours. New projects default to Ongoing and Medium. Progress is intentionally uncalculated pending the developer's formula.
 
@@ -8,6 +8,69 @@ and locally recorded computer activity. It uses the authenticated Odoo
 account's own permissions.
 
 ## Manager Projects
+
+Projects appears before External Sheet. Open **Tasks Matrix** next to Project Options.
+The first template contains 40 tasks and four teams from the supplied workbook.
+Edit categories and sub tasks directly. Double-click Notes for a larger editor.
+Use R for the team doing the work, A for the reviewer, C for teams consulted,
+I for teams to inform after completion and NR for unrelated teams. These are
+planning labels. They do not send notifications or assign Odoo users.
+
+Hold **Ctrl** and scroll over the matrix to zoom from 50% to 200%. Click the
+percentage beside the legend to return to 100%. Each window opens at 100%.
+
+Select a row and use **Main ↑** or **Main ↓** to move the whole category.
+Use **Sub ↑** or **Sub ↓** to move just that row among its siblings.
+These commands are also on the row's right-click menu. Choose **Save template**
+to make the order the default for project cards. Reordering alone makes no Odoo changes.
+
+Select a row and choose **Main color** to change its category. Click a role
+in the legend to change its color. **Rename team** preserves saved card roles.
+The workbook defines red R, green A, amber C and blue I. NR starts grey.
+
+**Save template** reviews changes for the connected account. New tasks can
+go to all eligible projects, selected projects or none. Right-click a row
+and choose **Add this to odoo Projects** to search projects missing that
+parent task. This command works independently of saving template edits.
+
+For a rename or removal, choose whether to update active Odoo parent tasks
+matching the previous full title, ignoring case and surrounding spaces.
+This includes manually created matches. Review the project names and IDs
+before confirming. A denied deletion can archive the task instead. Check
+recorded hours and child tasks first. Local changes save before remote writes.
+A failed batch stops and lists completed, unconfirmed and skipped changes.
+Check Odoo before retrying. Closing the window cannot roll back confirmed writes.
+
+For each responsibility change, update all matching projects, only teams
+still using the previous level, or none. This choice applies to existing
+matching tasks. New tasks inherit the saved template. Cards list matches
+in template order. Extra sub tasks follow the last listed sibling under their
+main task. Unknown categories follow all template categories. Unmatched names use white cells, or a random category
+color for names in the form `Main Task: Sub Task`. Blue headers identify Odoo data. Green headers
+identify editable team roles and the far-right Notes column. Each task starts
+with its matrix roles or NR if unmatched. Task notes start blank.
+Choose **Save project** to keep these edits locally for this project and task.
+Cancel discards drafts. The shared matrix stays unchanged.
+
+Click a task header to sort and click again to reverse. Right-click to filter. Filters combine across columns.
+**Restore template order and clear filters** also resets stage and zero-hour filters.
+In the register, Stage appears immediately before Scope Scale.
+
+Use **Project Options → Stages** to edit the six default project LOD choices.
+The register, project card and Excel use this local value. The task stage filter
+uses Odoo stages. Hide zero hours keeps unknown hours visible.
+
+Select tasks with Ctrl or Shift and right-click a selected row. Check the confirmation
+before applying changes. Rename gives every selected task the same name.
+**Assign to** lists Me and direct reports, even when reports exclude you.
+Checked people are assigned to every selected task. A mixed box means only
+some tasks have that assignee. Check or clear a box to apply that choice to
+the selection. Untouched people, including anyone outside the team, keep
+their assignments. Reset restores the original checks. **Remove assignee**
+can also remove an existing assignee outside the team.
+Archive and Delete apply to the selection. Delete stays disabled if Vodoo cannot
+confirm permission. Confirmed Odoo changes take effect immediately and closing
+the card does not undo them. If a request times out, inspect Odoo before retrying.
 
 Manager → Projects → Excel exports the current visible rows and columns in display order.
 Detailed Export adds linked project-code cards with Odoo-visible tasks, stages,
@@ -34,7 +97,7 @@ with database, login and API key. The application offers an illustrated
 **How to get** API-key guide. The optional remembered connection stores
 credentials in Windows Credential Manager, not in ordinary preferences JSON.
 
-Vodoo does not create project tasks or bypass your Odoo account's access rights.
+Manager task actions use the connected Odoo account's access rights.
 
 ## Employee mode
 
